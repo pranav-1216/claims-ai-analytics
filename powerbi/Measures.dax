@@ -1,0 +1,61 @@
+// Create these measures individually in Power BI Desktop.
+// Main claim-level measures (table: claims_scored)
+Total Claims = COUNTROWS(claims_scored)
+
+Rejected Claims =
+CALCULATE(
+    COUNTROWS(claims_scored),
+    claims_scored[status] = "REJECTED"
+)
+
+Paid Claims =
+CALCULATE(
+    COUNTROWS(claims_scored),
+    claims_scored[status] = "PAID"
+)
+
+Rejected Claim Rate =
+DIVIDE([Rejected Claims], [Total Claims], 0)
+
+Total Billed Amount =
+SUM(claims_scored[billed_amount])
+
+Average Billed Amount =
+AVERAGE(claims_scored[billed_amount])
+
+Average Rejection Risk =
+AVERAGE(claims_scored[rejection_risk])
+
+High Risk Claims =
+CALCULATE(
+    COUNTROWS(claims_scored),
+    claims_scored[risk_tier] = "High"
+)
+
+High Risk Share =
+DIVIDE([High Risk Claims], [Total Claims], 0)
+
+// Summary-table measures
+Providers Flagged as Anomalies =
+CALCULATE(
+    COUNTROWS(anomalies),
+    anomalies[is_anomaly] = TRUE()
+)
+
+Seeded FWA Providers in Top 10 =
+CALCULATE(
+    COUNTROWS(anomalies),
+    anomalies[is_seeded_fwa] = TRUE()
+)
+
+Mean Workflow Wait (Hours) =
+AVERAGE(bottlenecks[mean])
+
+Workflow Activities =
+DISTINCTCOUNT(bottlenecks[activity])
+
+Average NLP Field Recall =
+AVERAGE(nlp_extraction_eval[recall_when_present])
+
+Average DQ Pass Rate =
+AVERAGE(dq_report[pass_rate])
