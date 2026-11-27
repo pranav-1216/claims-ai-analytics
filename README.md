@@ -57,3 +57,8 @@ tests/      unit tests
 docs/       dashboard image
 run_pipeline.py
 ```
+
+
+## Interactive Power BI dashboard
+
+Power BI Desktop setup instructions, DAX measures, Power Query examples, report-page design, and data dictionary are available in [`powerbi/`](powerbi/README.md). Run `python run_pipeline.py` first to generate the CSV exports in `outputs/bi_exports/`, then follow the setup guide to build and save the interactive `.pbix` report.
